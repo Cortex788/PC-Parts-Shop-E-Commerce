@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using PC_Parts_Shop_E_Commerce.Data;
@@ -7,6 +8,7 @@ using PC_Parts_Shop_E_Commerce.ViewModels;
 
 namespace PC_Parts_Shop_E_Commerce.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class MotherboardController : Controller
     {
         private readonly ApplicationDbContext dbContext;
