@@ -11,14 +11,18 @@
 
 
         <section class="col-12 col-md-9 col-lg-10">
+            @if(User.IsInRole("Admin")){
 
-            <div class="mb-3">
+                <div class="mb-3">
                 <a asp-controller="GPU"
                    asp-action="Add"
                    class="btn btn-primary btn-sm flex-fill">
                     Add
                 </a>
             </div>
+
+            }
+            
 
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
                 @foreach (var gpu in Model)
