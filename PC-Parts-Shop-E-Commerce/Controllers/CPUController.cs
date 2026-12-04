@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
@@ -8,7 +9,7 @@ using PC_Parts_Shop_E_Commerce.ViewModels;
 namespace PC_Parts_Shop_E_Commerce.Controllers
 {
 
-
+    [Authorize(Roles = "Admin")]
     public class CPUController : Controller
     {
         private readonly ApplicationDbContext dbContext;

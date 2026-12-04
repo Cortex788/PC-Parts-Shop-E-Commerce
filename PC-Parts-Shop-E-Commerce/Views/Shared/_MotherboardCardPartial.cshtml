@@ -37,7 +37,9 @@
                 @(Model.StockQuantity > 0 ? "Available" : "Out of stock")
             </span>
 
-            <div class="mt-3 d-flex gap-2">
+
+            @if(User.IsInRole("Admin")){
+                 <div class="mt-3 d-flex gap-2">
 
                 <a asp-controller="Motherboard"
                    asp-action="Edit"
@@ -53,6 +55,8 @@
                     Delete
                 </a>
             </div>
+            }
+           
         </div>
     </div>
 </div>
