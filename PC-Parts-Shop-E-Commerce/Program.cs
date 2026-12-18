@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using PC_Parts_Shop_E_Commerce.Data;
+using PC_Parts_Shop_E_Commerce.Data;
+
 namespace PC_Parts_Shop_E_Commerce
 {
     public class Program
@@ -37,11 +39,6 @@ namespace PC_Parts_Shop_E_Commerce
 
             var app = builder.Build();
 
-            using (var scope = app.Services.CreateScope())
-            {
-                await AdminSeeder.SeedAsync(scope.ServiceProvider);
-            }
-
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
@@ -67,16 +64,11 @@ namespace PC_Parts_Shop_E_Commerce
                     }
                 }
 
-                var user = await userManager.FindByEmailAsync(builder.Configuration["Admin:Email"]);
+                var user = await userManager.FindByEmailAsync("admin@example.com");
 
                 if (user != null && !await userManager.IsInRoleAsync(user, "Admin"))
                 {
                     await userManager.AddToRoleAsync(user, "Admin");
-                }
-                
-                if(user != null && !await userManager.IsInRoleAsync(user, "Customer"))
-                {
-                    await userManager.AddToRoleAsync(user, "Customer");
                 }
             }
 
@@ -98,8 +90,6 @@ namespace PC_Parts_Shop_E_Commerce
                 pattern: "{controller=Home}/{action=Index}/{id?}");
 
             app.Run();
-
-            
         }
     }
 }
