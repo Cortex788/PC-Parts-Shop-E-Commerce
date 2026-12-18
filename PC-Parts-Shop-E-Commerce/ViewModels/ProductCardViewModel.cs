@@ -7,7 +7,6 @@
         public string Brand { get; set; }
         public decimal Price { get; set; }
         public string ImageURL { get; set; } = null!;
-
         public int StockQuantity { get; set; }
     }
 }

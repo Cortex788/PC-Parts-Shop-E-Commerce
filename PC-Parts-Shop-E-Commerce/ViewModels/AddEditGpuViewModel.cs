@@ -31,7 +31,7 @@ namespace PC_Parts_Shop_E_Commerce.ViewModels
 
         [Required]
         [Range(GPULengthMinValue, GPULengthMaxValue)]
-        public string Length { get; set; } = null!;
+        public int Length { get; set; }
 
         [Range(GPUCoresMinValue, GPUCoresMaxValue)]
         public int Cores { get; set; }
