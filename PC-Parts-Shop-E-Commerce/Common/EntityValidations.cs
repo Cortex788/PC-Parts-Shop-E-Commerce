@@ -1,6 +1,4 @@
-﻿using System.Drawing.Drawing2D;
-
-namespace PC_Parts_Shop_E_Commerce.Common
+﻿namespace PC_Parts_Shop_E_Commerce.Common
 {
     public static class EntityValidations
     {
