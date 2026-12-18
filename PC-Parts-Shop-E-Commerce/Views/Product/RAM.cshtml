@@ -1,5 +1,8 @@
 ﻿@using PC_Parts_Shop_E_Commerce.ModelsViews;
 @model IEnumerable<RamCardViewModel>
+@{
+    var filter = (ProductFilterViewModel)ViewData["Filter"]!;
+}
 
 
 
@@ -7,7 +10,7 @@
     <div class="row g-4">
 
         <aside class="col-12 col-md-3 col-lg-2">
-            <partial name="_ProductFilterPartial" />
+            <partial name="_ProductFilterPartial" model="filter" />
         </aside>
 
 

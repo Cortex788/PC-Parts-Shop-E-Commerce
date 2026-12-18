@@ -1,0 +1,45 @@
+@using PC_Parts_Shop_E_Commerce.ModelsViews
+@model ProductDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container my-5">
+    <div class="row g-5">
+        <div class="col-12 col-md-5">
+            @if (!string.IsNullOrWhiteSpace(Model.ImageURL))
+            {
+                <img src="@Model.ImageURL" alt="@Model.Name" class="img-fluid w-100" />
+            }
+        </div>
+        <div class="col-12 col-md-7">
+            <p class="text-muted mb-1">@Model.Category | @Model.Brand</p>
+            <h1 class="mb-3">@Model.Name</h1>
+            <h2 class="text-primary mb-3">@Model.Price €</h2>
+            <p class="mb-4">@Model.Description</p>
+
+            <span class="badge rounded-pill @(Model.StockQuantity > 0 ? "bg-success" : "bg-danger")">
+                @(Model.StockQuantity > 0 ? $"In stock ({Model.StockQuantity})" : "Out of stock")
+            </span>
+
+            @if (Model.Specifications.Count > 0)
+            {
+                <h3 class="h4 mt-4">Specifications</h3>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <tbody>
+                            @foreach (var specification in Model.Specifications)
+                            {
+                                <tr>
+                                    <th scope="row">@specification.Key</th>
+                                    <td>@specification.Value</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
