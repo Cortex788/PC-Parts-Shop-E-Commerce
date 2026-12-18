@@ -112,6 +112,8 @@ namespace PC_Parts_Shop_E_Commerce.Controllers
 
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, AddEditMotherboardViewModel model)
         {
             if (!ModelState.IsValid)

@@ -123,7 +123,8 @@ namespace PC_Parts_Shop_E_Commerce.Controllers
             return View(model);
 
         }
-
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, AddEditGpuViewModel model)
         {
             if (!ModelState.IsValid)

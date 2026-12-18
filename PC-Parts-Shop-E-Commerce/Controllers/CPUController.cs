@@ -72,7 +72,8 @@ namespace PC_Parts_Shop_E_Commerce.Controllers
                 Threads = model.Threads,
                 BaseClock = model.BaseClock,
                 BoostClock = model.BoostClock,
-                SocketType = model.SocketType
+                SocketType = model.SocketType,
+                IntegratedGraphics = model.IntegratedGraphics
             };
 
             dbContext.CPUs.Add(cpu);
@@ -116,7 +117,8 @@ namespace PC_Parts_Shop_E_Commerce.Controllers
                 Threads = cpu.Threads,
                 BaseClock = cpu.BaseClock,
                 BoostClock = cpu.BoostClock,
-                SocketType = cpu.SocketType
+                SocketType = cpu.SocketType,
+                IntegratedGraphics = cpu.IntegratedGraphics
             };
 
             return View(model);
@@ -152,11 +154,13 @@ namespace PC_Parts_Shop_E_Commerce.Controllers
             cpu.Product.Description = model.Description;
             cpu.Product.BrandId = model.BrandId;
 
+            cpu.Name = model.Name;
             cpu.Cores = model.Cores;
             cpu.Threads = model.Threads;
             cpu.BaseClock = model.BaseClock;
             cpu.BoostClock = model.BoostClock;
             cpu.SocketType = model.SocketType;
+            cpu.IntegratedGraphics = model.IntegratedGraphics;
 
             await dbContext.SaveChangesAsync();
 
