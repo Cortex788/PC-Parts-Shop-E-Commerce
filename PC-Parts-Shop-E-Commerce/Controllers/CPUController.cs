@@ -111,14 +111,14 @@ namespace PC_Parts_Shop_E_Commerce.Controllers
                 ImageURL = cpu.Product.ImageURL,
                 Description = cpu.Product.Description,
                 BrandId = cpu.Product.BrandId,
+                
 
                 Name = cpu.Name,
                 Cores = cpu.Cores,
                 Threads = cpu.Threads,
                 BaseClock = cpu.BaseClock,
                 BoostClock = cpu.BoostClock,
-                SocketType = cpu.SocketType,
-                IntegratedGraphics = cpu.IntegratedGraphics
+                SocketType = cpu.SocketType
             };
 
             return View(model);
