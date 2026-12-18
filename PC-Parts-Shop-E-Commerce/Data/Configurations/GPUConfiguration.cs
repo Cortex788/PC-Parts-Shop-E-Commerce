@@ -16,7 +16,7 @@ namespace PC_Parts_Shop_E_Commerce.Data.Configurations
                     VRAM = 24,
                     MemoryType = "GDDR6X",
                     MemoryClock = 21000,
-                    Length = "336mm",
+                    Length = 360,
                     Cores = 16384
                 },
                 new GPU
@@ -26,7 +26,7 @@ namespace PC_Parts_Shop_E_Commerce.Data.Configurations
                     VRAM = 24,
                     MemoryType = "GDDR6",
                     MemoryClock = 20000,
-                    Length = "324mm",
+                    Length = 320,
                     Cores = 6144
                 }
             );
